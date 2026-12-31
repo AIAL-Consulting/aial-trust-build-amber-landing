@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Day AI Leadership Trust Build (Virtual) | AIAL Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0B1F3A;
+      --navy-card: #112A4C;
+      --navy-border: #1E3E6B;
+      --white: #FFFFFF;
+      --text-light: #E2E8F0;
+      --text-muted: #94A3B8;
+      --amber: #B84A0C;
+      --amber-bright: #D96018;
+      --blue-accent: #1D63ED;
+      --radius: 12px;
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name, .price-tag {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 31, 58, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--amber-bright);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.45rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--amber);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--amber-bright);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--white);
+      border-color: var(--blue-accent);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(29, 99, 237, 0.15);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.2rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+
+    p {
+      color: var(--text-light);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      background: radial-gradient(circle at top right, rgba(29, 99, 237, 0.16), transparent 55%), var(--navy-deep);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(184, 74, 12, 0.22);
+      border: 1px solid var(--amber);
+      color: #FDBA74;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.22rem;
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy {
+      font-size: 1.02rem;
+      color: var(--text-light);
+      margin-bottom: 1.85rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background-color: var(--navy-card);
+      border: 1px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--navy-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .price-tag {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .price-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .hero-card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.93rem;
+      color: var(--text-light);
+    }
+
+    .hero-card-list li::before {
+      content: "• ";
+      color: var(--amber-bright);
+      font-weight: 700;
+    }
+
+    /* Problem & Promise */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-accent {
+      border-top: 4px solid var(--amber);
+    }
+
+    .card-blue {
+      border-top: 4px solid var(--blue-accent);
+    }
+
+    /* Phases */
+    .phases-section {
+      background-color: #08172B;
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .phase-card {
+      background-color: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-top: 3px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .phase-days {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber-bright);
+      margin-bottom: 0.4rem;
+    }
+
+    .phase-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.92rem;
+      color: var(--text-light);
+    }
+
+    .phase-list strong {
+      color: var(--white);
+    }
+
+    /* Deliverables */
+    .deliverables-box {
+      background-color: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius);
+      padding: 2.15rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem 2rem;
+      list-style: none;
+      margin-top: 1.35rem;
+    }
+
+    .deliverables-grid li {
+      padding-left: 1.35rem;
+      position: relative;
+      font-size: 0.96rem;
+      color: var(--text-light);
+    }
+
+    .deliverables-grid li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--amber-bright);
+      font-weight: 700;
+    }
+
+    .deliverables-grid strong {
+      color: var(--white);
+    }
+
+    /* Investment & Terms */
+    .investment-section {
+      background-color: #08172B;
+      border-top: 1px solid var(--navy-border);
+    }
+
+    .investment-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .terms-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .terms-list strong {
+      color: var(--white);
+    }
+
+    .payment-buttons {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+
+    .consult-box {
+      background-color: rgba(29, 99, 237, 0.12);
+      border: 1px solid var(--blue-accent);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    /* Sign-off */
+    .signoff-section {
+      background-color: var(--navy-deep);
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 3rem 0;
+    }
+
+    .signoff-card {
+      max-width: 780px;
+    }
+
+    .signoff-line {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+
+    .signoff-org {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .signoff-mantra {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background-color: #08172B;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col,
+      .phases-grid,
+      .deliverables-grid,
+      .investment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <span class="brand-name">AI Adoption Leadership Consulting (AIAL Consulting)</span>
+        <span class="brand-tagline">Remember, with AI, humans are in charge.</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#problem-promise">Problem &amp; Promise</a>
+        <a href="#how-it-works">3-Phase Structure</a>
+        <a href="#what-you-receive">What You Receive</a>
+        <a href="#investment">Investment &amp; Terms</a>
+        <a href="https://book.stripe.com/4gM28raNu4ABcAsftQefC00" class="btn btn-primary btn-sm">Start Your Trust Build</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">14-Day AI Leadership Trust Build (Virtual)</div>
+          <h1>Human-Led AI Adoption for One Team, Without Disrupting the Whole Organization</h1>
+          <p class="hero-subtitle">Turn scattered, anxious AI experimenting into one aligned, human-led team in 14 days.</p>
+          <p class="hero-copy">
+            No massive IT projects, no new software, and no generic prompt workshops. Just honest alignment, clear Human Bookend guardrails, and managers ready to <em>pull adoption through</em>.
+          </p>
+          <div class="hero-actions">
+            <a href="https://book.stripe.com/4gM28raNu4ABcAsftQefC00" class="btn btn-primary">Book $2,500 Trust Build</a>
+            <a href="https://buy.stripe.com/dRm00j6xe6IJdEw6XkefC02" class="btn btn-secondary">90-Minute Trust Consult ($750)</a>
+          </div>
+          <p class="hero-note">Designed for a single focus team before deciding whether to expand.</p>
+        </div>
+
+        <aside class="hero-card" aria-label="Engagement Snapshot">
+          <div class="hero-card-top">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.2rem;">14-Day Virtual Sprint</div>
+              <div class="price-tag">$2,500</div>
+            </div>
+            <div class="price-meta">
+              Single-Team Engagement<br />
+              3 Phases • 14 Days
+            </div>
+          </div>
+          <ul class="hero-card-list">
+            <li>3 Department Leaders aligned and equipped to lead adoption</li>
+            <li>2 Live Executive Alignment Workshops (Workshop #1 &amp; Day 14 Debrief)</li>
+            <li>1 Live Manager Playbook Build Session</li>
+            <li>Anonymous Team Pulse Summary + 30-Day Next-Steps Plan</li>
+            <li>Bonus: The Manager's AI Communication Guide (2-page guide)</li>
+          </ul>
+          <a href="#investment" class="btn btn-primary" style="width: 100%;">View Payment &amp; Upgrade Terms</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- The Problem & The Promise -->
+    <section id="problem-promise">
+      <div class="container">
+        <div class="two-col">
+          <div class="card card-blue">
+            <span class="eyebrow" style="color: #60A5FA;">The Problem</span>
+            <h2>Scattered Pockets, Quiet Anxiety, Hidden Rework</h2>
+            <p>
+              Your team is already avoiding AI, or using AI in pockets, inconsistently and without shared guardrails, creating uneven quality, hidden rework, and zero visibility into what is actually happening. Leadership wants productivity gains, but the frontline feels uncertainty, fear of looking incompetent, or distrust about what is actually expected. The result is stalled adoption, hidden rework, and wasted spend.
+            </p>
+          </div>
+
+          <div class="card card-accent">
+            <span class="eyebrow">The Promise</span>
+            <h2>Alignment, Guardrails, and Manager Pull-Through in 14 Days</h2>
+            <p>
+              In 14 days, we turn scattered, anxious AI experimenting into one aligned, human-led team. No massive IT projects, no new software, and no generic prompt workshops. Just honest alignment, clear Human Bookend guardrails, and managers ready to <em>pull adoption through</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works: The 3-Phase Structure -->
+    <section id="how-it-works" class="phases-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How It Works</span>
+          <h2>The 3-Phase Structure</h2>
+          <p>
+            A structured 14-day virtual sprint that surfaces reality from both sides, calibrates team workflows around the Human Bookend AI Workflow, and equips managers to own adoption.
+          </p>
+        </div>
+
+        <div class="phases-grid">
+          <!-- Phase 1 -->
+          <div class="phase-card">
+            <div>
+              <div class="phase-days">Phase 1 (Days 1 to 4)</div>
+              <h3>Mirror and Pulse (Leaders and Team)</h3>
+              <p class="phase-summary">Before fixing anything, we get the real picture on the table from both sides.</p>
+              <ul class="phase-list">
+                <li>
+                  <strong>Private Leader Reality Check:</strong> Leadership completes a candid self-assessment acknowledging where they stand, what is not working from their viewpoint, and where trust is breaking down.
+                </li>
+                <li>
+                  <strong>Anonymous Team Pulse:</strong> A fast frontline 5-Question Survey check capturing real friction, anxiety, unapproved tool use, and where work is stalling or getting redone.
+                </li>
+                <li>
+                  <strong>3 Structured Manager Interviews (20 minutes each):</strong> Direct conversations with 3 department leads to surface bottlenecks, uneven expectations, and rework.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="phase-card">
+            <div>
+              <div class="phase-days">Phase 2 (Days 5 to 10)</div>
+              <h3>Alignment and Pull-Through Calibration</h3>
+              <p class="phase-summary">We close the gap between what leadership thinks is broken and what the team actually experienced.</p>
+              <ul class="phase-list">
+                <li>
+                  <strong>Executive Alignment Workshop #1 (Live, Virtual):</strong> Side-by-side review of leadership reality vs. frontline pulse. We cut the noise and select the top 1 to 2 high-relief fixes.
+                </li>
+                <li>
+                  <strong>Custom Team Workflow Calibration:</strong> We align the team around the <strong>Human Bookend AI Workflow</strong> (human input, clear guardrails, human review) so people know where they stay in charge.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="phase-card">
+            <div>
+              <div class="phase-days">Phase 3 (Days 11 to 14)</div>
+              <h3>Manager Build and Handoff</h3>
+              <p class="phase-summary">Adoption sticks when managers own it, not when a consultant drops off a slide deck.</p>
+              <ul class="phase-list">
+                <li>
+                  <strong>Live Manager Playbook Build Session (Virtual):</strong> Your 3 department leads practice pulling the new standards through with their teams using clear, practical leadership habits.
+                </li>
+                <li>
+                  <strong>Executive Alignment Workshop #2 (Day 14 Debrief):</strong> Final leadership review with a concrete <strong>30-Day Next-Steps Plan</strong> (making this a focused ~45-day window including the 14-day build) so your team executes cleanly before deciding whether to expand.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You Receive -->
+    <section id="what-you-receive">
+      <div class="container">
+        <div class="deliverables-box">
+          <span class="eyebrow">Deliverables</span>
+          <h2>What You Receive</h2>
+          <p>Everything your leadership team and department leads need to move from scattered experimentation to consistent, human-led execution.</p>
+
+          <ul class="deliverables-grid">
+            <li><strong>3 Department Leaders</strong> aligned and equipped to lead adoption</li>
+            <li><strong>2 Live Executive Alignment Workshops</strong> (Workshop #1 and Day 14 Debrief)</li>
+            <li><strong>1 Live Manager Playbook Build Session</strong></li>
+            <li><strong>Anonymous Team Pulse Summary</strong> (frontline reality vs. leadership assumptions)</li>
+            <li><strong>30-Day Next-Steps Plan</strong> for your team's immediate execution phase (separate handout)</li>
+            <li><strong>Included Bonus: The Manager's AI Communication Guide</strong> (a ready-to-use 2-page guide for setting expectations, explaining Human Bookend review, and handling tough team conversations without causing panic)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investment and Terms -->
+    <section id="investment" class="investment-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Investment and Terms</span>
+          <h2>Clear Scope, Flexible Ways to Begin</h2>
+          <p>Start with the full 14-day single-team engagement or begin with a 90-Minute AI Leadership Trust Consult.</p>
+        </div>
+
+        <div class="investment-grid">
+          <div class="card card-accent">
+            <span class="eyebrow">14-Day Single-Team Engagement</span>
+            <h3>14-Day AI Leadership Trust Build (Virtual)</h3>
+            <ul class="terms-list">
+              <li><strong>Investment:</strong> $2,500 (Virtual, 14-Day Single-Team Engagement)</li>
+              <li><strong>Payment:</strong> 100% upfront ($2,500) or 50% deposit ($1,250) to lock dates, with the remaining balance due on Day 7.</li>
+            </ul>
+            <div class="payment-buttons">
+              <a href="https://book.stripe.com/4gM28raNu4ABcAsftQefC00" class="btn btn-primary">Pay Full $2,500</a>
+              <a href="https://buy.stripe.com/5kQ7sLdZG1op1VO2H4efC01" class="btn btn-secondary">Pay $1,250 Deposit</a>
+            </div>
+          </div>
+
+          <div id="consult-option" class="consult-box">
+            <div>
+              <span class="eyebrow" style="color: #60A5FA;">Entry Option</span>
+              <h3>Not ready for a 14-day team build?</h3>
+              <p style="margin-top: 0.5rem;">
+                Start with a <strong>90-Minute AI Leadership Trust Consult</strong>. If you upgrade to the 14-Day Trust Build within 14 days, the full $750 credits toward your sprint. (100% upfront)
+              </p>
+            </div>
+            <div>
+              <a href="https://buy.stripe.com/dRm00j6xe6IJdEw6XkefC02" class="btn btn-primary">Book 90-Min Consult ($750)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign-Off -->
+    <div id="signoff" class="signoff-section">
+      <div class="container signoff-card">
+        <p class="signoff-line">I'm Gabriel, clients call me G.</p>
+        <p class="signoff-org">AI Adoption Leadership Consulting (AIAL Consulting)</p>
+        <p class="signoff-mantra">Remember, with AI, humans are in charge.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>AI Adoption Leadership Consulting (AIAL Consulting)</span>
+      <span>14-Day AI Leadership Trust Build (Virtual)</span>
+    </div>
+  </footer>
+</body>
+</html>
